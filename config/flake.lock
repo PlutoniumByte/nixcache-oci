@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795991597,
-        "narHash": "sha256-KLg0nGce72MlqLu28ldqDcBaaQM02ZsEduTYeMHDQno=",
+        "lastModified": 1796050806,
+        "narHash": "sha256-etZ5V4Vb/vXIA1LCN/bJZZnjXMbXk0JgXwxL8CI7MfE=",
         "owner": "PlutoniumByte",
         "repo": "nixcache-oci",
-        "rev": "26786e8900ba713daaf57d5a385b93459c3af510",
+        "rev": "32568c9bd5d3f48d79cd2a8ac1adebf9a4043de7",
         "type": "github"
       },
       "original": {
