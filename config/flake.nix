@@ -1,27 +1,81 @@
 {
-  description = "nixcache-oci build configuration";
+  description = "NixOS system configuration";
 
+  # ---------------------------------------------------------------------------
+  # INPUTS
+  # External flakes this configuration depends on.
+  # ---------------------------------------------------------------------------
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixcache.url = "github:PlutoniumByte/nixcache-oci";
-  };
 
-  outputs = { self, nixpkgs, nixcache }:
-  let
-    systems = [ "x86_64-linux" "aarch64-linux" ];
-    forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f system);
-  in {
-    packages = forAllSystems (system:
-    let
-      pkgs = nixpkgs.legacyPackages.${system}.extend (final: prev: {
-        cardwire = prev.cardwire.overrideAttrs (oldAttrs: {
-          buildInputs = (oldAttrs.buildInputs or [ ]) ++ [ final.sqlite ];
-          LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
-        });
-      });
-    in {
-      default = pkgs.cardwire;
-      nixcache-proxy = nixcache.packages.${system}.cache-proxy;
-    });
+    # NixOS package repository (unstable channel).
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # nixcache-oci fork; provides the OCI-backed binary cache proxy.
+    nixcache = {
+      url = "github:PlutoniumByte/nixcache-oci";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Declarative Flatpak management module.
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=latest";
+    };
+
+    flake-programs-sqlite = {
+      url = "github:wamserma/flake-programs-sqlite";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    tether =  {
+      url = "github:zackb/tether";
+      inputs.nixpkgs.follows = "nixpkgs";
+    }
+
+  # ---------------------------------------------------------------------------
+  # OUTPUTS
+  # Builds the NixOS system configuration from the declared inputs.
+  # ---------------------------------------------------------------------------
+  outputs = { self, nixpkgs, ... }@inputs:
+  {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+
+      # This is what makes `inputs` available in configuration.nix
+      specialArgs = { inherit inputs; };
+
+      modules = [
+        # Local system configuration files.
+        ./configuration.nix
+        ./hardware-configuration.nix
+        # Package overlay; sets nixpkgs.overlays.
+        ./overlays
+
+        # Disko module.
+        inputs.disko.nixosModules.disko
+
+        # nixcache-oci module.
+        inputs.nixcache.nixosModules.default
+
+        # sops-nix module.
+        inputs.sops-nix.nixosModules.sops
+
+        # nix-flatpak module.
+        inputs.nix-flatpak.nixosModules.nix-flatpak
+
+        # Provides programs.sqlite for programs.command-not-found.
+        inputs.flake-programs-sqlite.nixosModules.programs-sqlite
+
+      ];
+    };
   };
 }
