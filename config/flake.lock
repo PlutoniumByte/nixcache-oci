@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796439899,
-        "narHash": "sha256-Sakj/rvFwuZwP2mm1WXeDII+sWqD8R9n/cZ68Aop2+I=",
+        "lastModified": 1796440563,
+        "narHash": "sha256-XfU6ISvlrdUoCOWmpYHdE9xxjHby0ih0E9W5vnJWgFM=",
         "owner": "PlutoniumByte",
         "repo": "nixcache-oci",
-        "rev": "8f2e1af87b79c0ba3ea5c3cdbbc8ce684a2a1164",
+        "rev": "cc8860228011bc770c15bb861b2bfb1d3ca08aa6",
         "type": "github"
       },
       "original": {
@@ -93,23 +93,6 @@
         "type": "github"
       }
     },
-    "redflakePlymouth": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1724006229,
-        "narHash": "sha256-1Ffm32nVOgPw8LeJVwTZ3Ef2y9zIZAkud5oLr9znNj4=",
-        "owner": "Red-Flake",
-        "repo": "redflake-plymouth",
-        "rev": "cad99c2de44912689d7d7deed3eb0543fcb6a300",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Red-Flake",
-        "repo": "redflake-plymouth",
-        "rev": "cad99c2de44912689d7d7deed3eb0543fcb6a300",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "disko": "disko",
@@ -117,7 +100,6 @@
         "nix-flatpak": "nix-flatpak",
         "nixcache": "nixcache",
         "nixpkgs": "nixpkgs",
-        "redflakePlymouth": "redflakePlymouth",
         "sops-nix": "sops-nix",
         "tether": "tether"
       }
