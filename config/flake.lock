@@ -1,15 +1,74 @@
 {
   "nodes": {
-    "nixcache": {
+    "disko": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1796392336,
-        "narHash": "sha256-IWEL9zyxTlCZb9+XSuDPYcMoBesEKCVDxONziA1OYos=",
+        "lastModified": 1768920986,
+        "narHash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "de5708739256238fb912c62f03988815db89ec9a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "latest",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
+    "flake-programs-sqlite": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796409562,
+        "narHash": "sha256-mol/sa3kc4NBVimcpLNI3+LwinZh0eiruy+THnTncSM=",
+        "owner": "wamserma",
+        "repo": "flake-programs-sqlite",
+        "rev": "79211ca0b2d6b48dc1d6d32537c828d82d93f703",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wamserma",
+        "repo": "flake-programs-sqlite",
+        "type": "github"
+      }
+    },
+    "nix-flatpak": {
+      "locked": {
+        "lastModified": 1790428548,
+        "narHash": "sha256-OsZ/I7v3ArCrk0XOUvkiU1dFtGtE1qZTHRGjvBXIKUU=",
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "rev": "f1f045fc8b35ff59f88982c1752d3f3a42ca6a61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gmodena",
+        "ref": "latest",
+        "repo": "nix-flatpak",
+        "type": "github"
+      }
+    },
+    "nixcache": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796439899,
+        "narHash": "sha256-Sakj/rvFwuZwP2mm1WXeDII+sWqD8R9n/cZ68Aop2+I=",
         "owner": "PlutoniumByte",
         "repo": "nixcache-oci",
-        "rev": "634d892d5a8ee171508ec34c69148d27581c4d01",
+        "rev": "8f2e1af87b79c0ba3ea5c3cdbbc8ce684a2a1164",
         "type": "github"
       },
       "original": {
@@ -19,22 +78,6 @@
       }
     },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -50,10 +93,73 @@
         "type": "github"
       }
     },
+    "redflakePlymouth": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1724006229,
+        "narHash": "sha256-1Ffm32nVOgPw8LeJVwTZ3Ef2y9zIZAkud5oLr9znNj4=",
+        "owner": "Red-Flake",
+        "repo": "redflake-plymouth",
+        "rev": "cad99c2de44912689d7d7deed3eb0543fcb6a300",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Red-Flake",
+        "repo": "redflake-plymouth",
+        "rev": "cad99c2de44912689d7d7deed3eb0543fcb6a300",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "disko": "disko",
+        "flake-programs-sqlite": "flake-programs-sqlite",
+        "nix-flatpak": "nix-flatpak",
         "nixcache": "nixcache",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs",
+        "redflakePlymouth": "redflakePlymouth",
+        "sops-nix": "sops-nix",
+        "tether": "tether"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "tether": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796438505,
+        "narHash": "sha256-7abmLaOf0y/87SEs72pYY95K7G7sJO4GGS4P2EDRH/o=",
+        "owner": "zackb",
+        "repo": "tether",
+        "rev": "b98389d4a79df341a0c9a5bae3e5af062905e5e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zackb",
+        "repo": "tether",
+        "type": "github"
       }
     }
   },
