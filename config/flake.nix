@@ -1,5 +1,5 @@
 {
-  description = "NixOS system configuration";
+  description = "nixcache-oci build configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -32,29 +32,21 @@
       url = "github:zackb/tether";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    redflakePlymouth = {
-      url = "github:Red-Flake/redflake-plymouth/cad99c2de44912689d7d7deed3eb0543fcb6a300";
-      flake = false;
-    };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs:
-  {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
-        ./hardware-configuration.nix
-        ./overlays
-        inputs.disko.nixosModules.disko
-        inputs.nixcache.nixosModules.default
-        inputs.sops-nix.nixosModules.sops
-        inputs.nix-flatpak.nixosModules.nix-flatpak
-        inputs.flake-programs-sqlite.nixosModules.programs-sqlite
-        inputs.tether.nixosModules.default
-      ];
-    };
+  outputs = { self, nixpkgs, nixcache, tether, ... }:
+  let
+    systems = [ "x86_64-linux" ];
+    forAllSystems = f: nixpkgs.lib.genAttrs systems f;
+  in {
+    packages = forAllSystems (system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in
+        {
+          nixcache-proxy = nixcache.packages.${system}.cache-proxy;
+        }
+        // (tether.packages.${system} or {})
+    );
   };
 }
