@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796510295,
-        "narHash": "sha256-lRVnxLus8rubQ9r5TgYuhZgUyp4kc27TS4Ics9d3pJU=",
+        "lastModified": 1796561923,
+        "narHash": "sha256-v6Rqft6u58MFbGfq0PTXdibWtGa7kUAUQxkBDA/E8L0=",
         "owner": "PlutoniumByte",
         "repo": "nixcache-oci",
-        "rev": "af093104b7ddb6db449d6af8fe7b18b5a1c665e9",
+        "rev": "cdd0b1db4db862170d8586d519bf21b2ef3137d9",
         "type": "github"
       },
       "original": {
