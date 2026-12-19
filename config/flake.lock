@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797607417,
-        "narHash": "sha256-VhFNeKRBA24Ft8feH2U3GWz9EK9vX1tKmlcIWk29R9c=",
+        "lastModified": 1797668255,
+        "narHash": "sha256-9CWWBE30jioVlTZSAqFp4YgzVeDlwOTPhFawq0M6AMw=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
-        "rev": "ebc3a812ae41be5e9a0601a479515d5bf3033e8a",
+        "rev": "4accc4b0469a2d0e33b1fc14c0949932068f76be",
         "type": "github"
       },
       "original": {
@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797589431,
-        "narHash": "sha256-PSgQ/ilb1sR0jw6Z+PfZrYlRnSgQPkn6a7poAMR2uCY=",
+        "lastModified": 1797625397,
+        "narHash": "sha256-Vw2DT4pQjd5dTXW7J7vV4C8dCjzau7QhCLs1CzW5Av0=",
         "owner": "PlutoniumByte",
         "repo": "nixcache-oci",
-        "rev": "176ab44c7c3aae9393a79f663e68a91ca9f1fd44",
+        "rev": "1774b3aa28898212917f667f63408a59dff2a11b",
         "type": "github"
       },
       "original": {
@@ -131,11 +131,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797283212,
-        "narHash": "sha256-/pqIH/6jTvZp5d+7uGzPGmVKDlpxgR9t7Lh6P40v5WI=",
+        "lastModified": 1797661951,
+        "narHash": "sha256-xtEkfcxezNJa8/lI2VYQRRewwTyQmwV919fx5838uh8=",
         "owner": "zackb",
         "repo": "tether",
-        "rev": "42f9c4416473f8530e81a5936fb1df7f029b7679",
+        "rev": "84b11212cdd377721d95a29afa67c3f7984a4907",
         "type": "github"
       },
       "original": {
